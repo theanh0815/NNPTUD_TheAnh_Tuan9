@@ -1,0 +1,185 @@
+{
+	"info": {
+		"_postman_id": "ec01c7d2-7489-4bc6-91e6-427ac19a8d9a",
+		"name": "Messages API - NNPTUD",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Lấy tin nhắn cuối cùng của mỗi cuộc hội thoại",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/api/v1/messages",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"messages"
+					]
+				},
+				"description": "Lấy message cuối cùng của mỗi user mà user hiện tại (thông qua token) nhắn tin hoặc gửi đến."
+			},
+			"response": []
+		},
+		{
+			"name": "2. Lấy toàn bộ lịch sử với 1 user",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/api/v1/messages/{{userID}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"messages",
+						"{{userID}}"
+					]
+				},
+				"description": "Lấy toàn bộ message from: user hiện tại, to: userID và from: userID, to: user hiện tại."
+			},
+			"response": []
+		},
+		{
+			"name": "3. Gửi tin nhắn Text",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"to\": \"{{userID}}\",\r\n    \"type\": \"text\",\r\n    \"text\": \"Xin chào, đây là tin nhắn test từ Postman!\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/messages",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"messages"
+					]
+				},
+				"description": "Gửi 1 đoạn text thông thường."
+			},
+			"response": []
+		},
+		{
+			"name": "4. Gửi File/Hình ảnh",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"to\": \"{{userID}}\",\r\n    \"type\": \"file\",\r\n    \"text\": \"https://example.com/test-image.png\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/messages",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"messages"
+					]
+				},
+				"description": "Gửi một file/hình ảnh dưới dạng đường link path."
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "http://localhost:3001",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "YOUR_LOGIN_TOKEN_HERE",
+			"type": "string"
+		},
+		{
+			"key": "userID",
+			"value": "USER_ID_TO_CHAT_WITH",
+			"type": "string"
+		}
+	]
+}
